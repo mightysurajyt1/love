@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💓 Neon Love Calculator 💓</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Styling & Neon Effects --- */
+        :root {
+            --glow-color: #ff007f; /* Neon Pink */
+            --primary-text: #ffffff;
+            --secondary-color: #f84cff; /* Neon Purple */
+            --dark-bg: #10001f;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'OnePlus Sans Bold', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--primary-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-bottom: 70px; /* Space for the bottom ad */
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 20px var(--glow-color); }
+            50% { transform: scale(1.05); text-shadow: 0 0 35px var(--glow-color); }
+        }
+        
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--glow-color);
+            box-shadow: 0 0 30px var(--glow-color);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* --- Header --- */
+        .header img {
+            width: 150px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 25px var(--secondary-color);
+        }
+
+        /* --- Title --- */
+        h1 {
+            font-size: clamp(2.5rem, 10vw, 3.5rem); /* Responsive font size */
+            color: var(--primary-text);
+            text-shadow:
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--glow-color),
+                0 0 30px var(--glow-color),
+                0 0 40px var(--glow-color),
+                0 0 55px var(--glow-color),
+                0 0 75px var(--glow-color);
+            animation: pulse 2.5s infinite;
+            margin-bottom: 30px;
+        }
+
+        /* --- Input Fields --- */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            margin: 5px 0;
+            border-radius: 50px;
+            border: 2px solid var(--secondary-color);
+            background-color: #1a002a;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 0 10px var(--secondary-color);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .input-field::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 20px var(--glow-color);
+            border-color: var(--glow-color);
+        }
+
+        /* --- Calculate Button --- */
+        .calc-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            background: var(--glow-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 20px var(--glow-color), inset 0 0 10px rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .calc-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 35px var(--glow-color), inset 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        /* --- Result & Gift Box --- */
+        #result {
+            margin-top: 30px;
+            font-size: 1.4rem;
+            color: #f0f0f0;
+            line-height: 1.6;
+            animation: fadeIn 1s;
+            display: none; /* Hidden by default */
+        }
+        
+        #gift-box {
+            display: none; /* Hidden by default */
+            margin-top: 20px;
+            font-size: 4rem;
+            cursor: pointer;
+            animation: pulse-icon 1.5s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px var(--glow-color));
+        }
+
+        /* --- WhatsApp & Music Buttons (Fixed) --- */
+        .fixed-btn {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 1000;
+            background-color: var(--glow-color);
+            color: white;
+            box-shadow: 0 0 20px var(--glow-color);
+            border: 2px solid white;
+            transition: all 0.3s ease;
+        }
+
+        .fixed-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px var(--glow-color);
+        }
+
+        #whatsapp-share {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none; /* Hidden initially */
+        }
+
+        #music-toggle {
+            left: 20px;
+            top: 20px;
+            background-color: var(--secondary-color);
+            box-shadow: 0 0 20px var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Adsterra Script (placed at top, displayed at bottom via CSS) -->
+    <div id="bottom-ad" style="position: fixed; bottom: 0; width: 100%; z-index: 9999; text-align: center; background: #111;">
+      <script type="text/javascript">
+        atOptions = {
+          'key' : '0a11c58ca05fd93fa2404e4f8761aec8',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="//www.highperformanceformat.com/0a11c58ca05fd93fa2404e4f8761aec8/invoke.js"></script>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="song.mp3" autoplay loop></audio>
+    <div id="music-toggle" class="fixed-btn" onclick="toggleMusic()">🔊</div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- 1. Romantic Header -->
+        <div class="header">
+            <img src="love.gif" alt="Romantic GIF">
+        </div>
+
+        <!-- 2. Main Title -->
+        <h1>Love Calculator</h1>
+
+        <!-- 3. Input Fields -->
+        <div class="input-group">
+            <input type="text" id="yourName" class="input-field" placeholder="Your Name" required>
+        </div>
+        <div class="input-group">
+            <input type="text" id="crushName" class="input-field" placeholder="Crush's Name" required>
+        </div>
+
+        <!-- 4. Calculate Button -->
+        <button class="calc-btn" onclick="calculateLove()">💓 Calculate Love 💓</button>
+
+        <!-- 5. Result Display -->
+        <div id="result"></div>
+        
+        <!-- 6. Gift Box -->
+        <a id="gift-box" href="https://affiliate.meesho.com/collection/NDgwMDkyJTNBJTNBJTNBMTY2MDg4NCUzQSUzQSUzQW5vcm1hbA" target="_blank">🎁</a>
+    </div>
+    
+    <!-- 7. WhatsApp Share Button -->
+    <div id="whatsapp-share" class="fixed-btn" onclick="shareOnWhatsApp()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-whatsapp" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </div>
+
+    <script>
+        // --- Music Toggle ---
+        const bgMusic = document.getElementById('bg-music');
+        const musicToggleBtn = document.getElementById('music-toggle');
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(error => {
+                    // Autoplay might be blocked, user interaction is needed
+                    console.log("Audio play failed, user must interact with the document first.");
+                });
+                musicToggleBtn.innerHTML = '🔊';
+            } else {
+                bgMusic.pause();
+                musicToggleBtn.innerHTML = '🔇';
+            }
+        }
+        // Attempt to play on first user interaction anywhere on the page
+        document.body.addEventListener('click', () => {
+             if (bgMusic.paused) bgMusic.play().catch(e => console.log(e));
+        }, { once: true });
+
+
+        // --- Love Calculation ---
+        function calculateLove() {
+            const yourName = document.getElementById('yourName').value.trim();
+            const crushName = document.getElementById('crushName').value.trim();
+            const resultDiv = document.getElementById('result');
+            const giftBox = document.getElementById('gift-box');
+            const whatsappBtn = document.getElementById('whatsapp-share');
+
+            if (!yourName || !crushName) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = "Please enter both names to calculate! ❤️";
+                giftBox.style.display = 'none';
+                whatsappBtn.style.display = 'none';
+                return;
+            }
+
+            // Simple formula based on first letter
+            const getCharValue = (char) => {
+                const val = char.toLowerCase().charCodeAt(0) - 96;
+                return val > 0 ? val * 10 : 0;
+            };
+
+            const val1 = getCharValue(yourName.charAt(0));
+            const val2 = getCharValue(crushName.charAt(0));
+
+            let lovePercentage = (val1 + val2) % 101;
+            
+            // Ensure the minimum result is 50
+            if (lovePercentage < 50) {
+                lovePercentage = 50 + (lovePercentage % 10);
+            }
+            if (lovePercentage > 100) {
+                 lovePercentage = 100;
+            }
+
+            const resultText = `❤️ ${yourName} & ${crushName} are ${lovePercentage}% compatible! Love is blooming! 🌹`;
+
+            // Display result and buttons
+            resultDiv.style.display = 'block';
+            resultDiv.innerText = resultText;
+            giftBox.style.display = 'block';
+            whatsappBtn.style.display = 'flex';
+        }
+        
+        // --- WhatsApp Sharing ---
+        function shareOnWhatsApp() {
+            const resultText = document.getElementById('result').innerText;
+            const pageUrl = window.location.href;
+            
+            const message = encodeURIComponent(`${resultText}\n\nCalculate your own love score here: ${pageUrl}`);
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
